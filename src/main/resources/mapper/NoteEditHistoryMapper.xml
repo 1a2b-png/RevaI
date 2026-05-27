@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.NoteEditHistoryMapper">
+    
+    <resultMap id="NoteEditHistoryResultMap" type="com.example.demo.entity.NoteEditHistory">
+        <id property="id" column="id"/>
+        <result property="noteId" column="note_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="editorUsername" column="editor_username"/>
+        <result property="oldTitle" column="old_title"/>
+        <result property="newTitle" column="new_title"/>
+        <result property="oldContent" column="old_content"/>
+        <result property="newContent" column="new_content"/>
+        <result property="changeSummary" column="change_summary"/>
+        <result property="editTime" column="edit_time"/>
+    </resultMap>
+    
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO note_edit_history (note_id, user_id, editor_username, old_title, new_title, 
+                                       old_content, new_content, change_summary, edit_time)
+        VALUES (#{noteId}, #{userId}, #{editorUsername}, #{oldTitle}, #{newTitle},
+                #{oldContent}, #{newContent}, #{changeSummary}, #{editTime})
+    </insert>
+    
+    <select id="findByNoteId" resultMap="NoteEditHistoryResultMap">
+        SELECT * FROM note_edit_history WHERE note_id = #{noteId} ORDER BY edit_time ASC
+    </select>
+    
+    <select id="findByNoteIdOrderByTimeDesc" resultMap="NoteEditHistoryResultMap">
+        SELECT * FROM note_edit_history WHERE note_id = #{noteId} ORDER BY edit_time DESC
+    </select>
+</mapper>
